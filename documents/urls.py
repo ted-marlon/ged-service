@@ -1,8 +1,33 @@
-from django.urls import path
-from .views import DocumentUploadView, DocumentDownloadView, DocumentListView
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import (
+    DocumentViewSet, 
+    DocumentVersionDownloadView, 
+    DocumentCurrentVersionDownloadView,
+    DocumentVersionDeleteView
+)
+
+router = DefaultRouter()
+router.register(r'documents', DocumentViewSet, basename='document')
+
+# Ajoutez cette ligne pour l'action personnalisée
+
 
 urlpatterns = [
-    path('upload/', DocumentUploadView.as_view(), name='document-upload'),
-    path('download/<int:pk>/', DocumentDownloadView.as_view(), name='document-download'),
-    path('list/', DocumentListView.as_view(), name='document-list'),
+    path('', include(router.urls)),
+    
+    # Téléchargement de versions spécifiques
+  path('documents/<int:document_id>/versions/<int:version_id>/download/', 
+         DocumentVersionDownloadView.as_view(), 
+         name='document-version-download'),
+    
+    # Téléchargement de la version actuelle
+    path('documents/<int:document_id>/download/', 
+         DocumentCurrentVersionDownloadView.as_view(), 
+         name='document-current-download'),
+    
+    # Suppression d'une version
+    path('documents/<int:document_id>/versions/<int:version_id>/delete/', 
+         DocumentVersionDeleteView.as_view(), 
+         name='document-version-delete'),
 ]
