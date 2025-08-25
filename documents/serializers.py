@@ -19,3 +19,14 @@ class DocumentSerializer(serializers.ModelSerializer):
         if version:
             return DocumentVersionSerializer(version).data
         return None
+
+
+from .models import ResourceDocumentLink
+
+class ResourceDocumentLinkSerializer(serializers.ModelSerializer):
+    document_name = serializers.CharField(source='document.name', read_only=True)
+    
+    class Meta:
+        model = ResourceDocumentLink
+        fields = '__all__'
+        read_only_fields = ('tenant_id',)    

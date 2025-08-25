@@ -1,0 +1,2 @@
+from .minio_service import MinioDocumentService, init_resource_folders, init_tier_folders, init_chantier_folders
+__all__ = ['MinioDocumentService', 'init_resource_folders', 'init_tier_folders', 'init_chantier_folders']  # Liste des symboles à exporter

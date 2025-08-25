@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-kl%jh&jlrtv9ypkb0&@+fht88gcz74g-%i*lo#*#fn=j=bc#a#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'documents',
-    'django_extensions'
+    'django_extensions',
 ]
 
 MIDDLEWARE = [
@@ -50,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'documents.middleware.GEDTenantMiddleware',
 ]
 
 ROOT_URLCONF = 'backend.urls'
@@ -156,3 +157,29 @@ LOGGING = {
         },
     },
 }
+
+# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API GED',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+# settings.py
+RESSOURCES_SERVICE_URL = "http://localhost:8005"  # URL du service Ressources
+RESSOURCES_SERVICE_TOKEN ="beenaya-jwt-secret-key-change-in-production"
+DEBUG = True
+
+# settings.py
+CRM_SERVICE_URL = "http://localhost:8003"  # URL du service CRM
+CRM_SERVICE_TOKEN ="beenaya-jwt-secret-key-change-in-production"
+DEBUG = True
+
+# settings.py
+CHANTIER_SERVICE_URL = "http://localhost:8008"  # URL du service CRM
+CHANTIER_SERVICE_TOKEN ="beenaya-jwt-secret-key-change-in-production"
+DEBUG = True
+
